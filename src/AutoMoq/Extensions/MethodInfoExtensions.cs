@@ -15,9 +15,12 @@ internal static class MethodInfoExtensions
          *
          * For example, interface implementations are marked as "virtual final".
          * Methods marked with "override sealed" are also marked as "virtual final".
+         *
+         * C# 11+ static abstract and static virtual interface members are also marked as
+         * virtual and non-final, but they are static and cannot be overridden on an instance proxy.
          */
 
-        return method.IsVirtual && !method.IsFinal;
+        return method.IsVirtual && !method.IsFinal && !method.IsStatic;
     }
 
     internal static bool IsSealed(this MethodInfo method)
