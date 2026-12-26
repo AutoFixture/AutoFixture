@@ -1,4 +1,7 @@
 ﻿using System;
+#if NET8_0_OR_GREATER
+using System.Numerics;
+#endif
 using AutoFixture.AutoMoq.UnitTest.TestTypes;
 using AutoFixture.Kernel;
 using Moq;
@@ -383,4 +386,37 @@ public class MockVirtualMethodsCommandTest
         int outResult;
         Assert.Throws<MockException>(() => mock.Object.Method(out outResult));
     }
+
+#if NET8_0_OR_GREATER
+    [System.Diagnostics.CodeAnalysis.SuppressMessage(
+        "Usage",
+        "CA2260:Implement generic math interfaces correctly",
+        Justification = "Test interface inherits static abstract members under LangVersion 10.")]
+    public interface IInterfaceWithStaticAbstractMembers : IParsable<int>, IMinMaxValue<int>
+    {
+        string InstanceMethod();
+    }
+
+    [Fact]
+    public void SkipsStaticAbstractInterfaceMembers_AndSetsUpInstanceMembers()
+    {
+        // Arrange
+        var fixture = new Fixture();
+        fixture.Freeze<string>();
+        var mockType = typeof(Mock<>).MakeGenericType(typeof(IInterfaceWithStaticAbstractMembers));
+        var mock = (Mock)Activator.CreateInstance(mockType);
+        var sut = new MockVirtualMethodsCommand();
+
+        // Act
+        var exception = Record.Exception(() => sut.Execute(mock, new SpecimenContext(fixture)));
+
+        // Assert
+        Assert.Null(exception);
+        var setup = Assert.Single(mock.Setups);
+        Assert.Contains(
+            nameof(IInterfaceWithStaticAbstractMembers.InstanceMethod),
+            setup.ToString(),
+            StringComparison.Ordinal);
+    }
+#endif
 }
