@@ -225,16 +225,17 @@ public partial class GuardClauseAssertionTest
         var sut = new GuardClauseAssertion(new Fixture());
         MethodInfo methodInfo = typeof(NoContraint<>).GetMethod(nameof(NoContraint<object>.Method));
 
-        var assembliesBefore = AppDomain.CurrentDomain.GetAssemblies();
-
         // Act
         sut.Verify(methodInfo);
         sut.Verify(methodInfo);
         sut.Verify(methodInfo);
         // Assert
-        var assembliesAfter = AppDomain.CurrentDomain.GetAssemblies();
+        // All the dummy types are emitted to a single dynamic assembly, shared by every Verify call
+        // in the process. Other assemblies are ignored, as they could be loaded lazily at any time.
+        var dynamicAssemblies = AppDomain.CurrentDomain.GetAssemblies()
+            .Where(a => a.GetName().Name == "AutoFixture.DynamicProxyAssembly");
 
-        Assert.Equal(assembliesBefore, assembliesAfter);
+        Assert.Single(dynamicAssemblies);
     }
 
     private class NoContraint<T>
