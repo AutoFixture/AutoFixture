@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net462;$(BaseTargetFrameworks)</TargetFrameworks>
+    <AssemblyTitle>AutoFixture.NUnit5</AssemblyTitle>
+    <AssemblyName>AutoFixture.NUnit5</AssemblyName>
+    <RootNamespace>AutoFixture.NUnit5</RootNamespace>
+
+    <!-- NuGet options -->
+    <PackageId>AutoFixture.NUnit5</PackageId>
+    <Title>AutoFixture with NUnit5</Title>
+    <Description>By leveraging some features of NUnit5, this extension turns AutoFixture into a declarative framework for writing unit tests. In many ways it becomes a unit testing DSL (Domain Specific Language).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NUnit" Version="[5.0.0,6.0.0)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AutoFixture\AutoFixture.csproj" />
+  </ItemGroup>
+</Project>

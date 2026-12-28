@@ -12,6 +12,7 @@
   <Folder Name="/integrations/">
     <Project Path="src/AutoFakeItEasy/AutoFakeItEasy.csproj" />
     <Project Path="src/AutoFixture.NUnit4/AutoFixture.NUnit4.csproj" />
+    <Project Path="src/AutoFixture.NUnit5/AutoFixture.NUnit5.csproj" />
     <Project Path="src/AutoFixture.xUnit3/AutoFixture.xUnit3.csproj" />
     <Project Path="src/AutoMoq/AutoMoq.csproj" />
     <Project Path="src/AutoNSubstitute/AutoNSubstitute.csproj" />
@@ -30,6 +31,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/AutoFakeItEasyUnitTest/AutoFakeItEasyUnitTest.csproj" />
     <Project Path="tests/AutoFixture.NUnit4.UnitTest/AutoFixture.NUnit4.UnitTest.csproj" />
+    <Project Path="tests/AutoFixture.NUnit5.UnitTest/AutoFixture.NUnit5.UnitTest.csproj" />
     <Project Path="tests/AutoFixture.SeedExtensions.UnitTest/AutoFixture.SeedExtensions.UnitTest.csproj" />
     <Project Path="tests/AutoFixture.xUnit3.UnitTest/AutoFixture.xUnit3.UnitTest.csproj" />
     <Project Path="tests/AutoFixtureDocumentationTest/AutoFixtureDocumentationTest.csproj" />

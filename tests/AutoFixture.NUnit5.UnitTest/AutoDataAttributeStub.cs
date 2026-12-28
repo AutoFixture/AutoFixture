@@ -1,0 +1,14 @@
+using System;
+
+namespace AutoFixture.NUnit5.UnitTest;
+
+/// <summary>
+/// A stub of <see cref="AutoDataAttribute"/> for the benefit of unit testing.
+/// </summary>
+public class AutoDataAttributeStub : AutoDataAttribute
+{
+    public AutoDataAttributeStub(Func<IFixture> fixtureFactory)
+        : base(fixtureFactory)
+    {
+    }
+}
