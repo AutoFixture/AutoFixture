@@ -190,11 +190,11 @@ public class InstanceMethodTest
     public void SutDoesNotEqualOtherObjectWithDifferentMethod()
     {
         // Arrange
-        var method1 = typeof(object).GetMethods(BindingFlags.Public | BindingFlags.Instance).First();
+        var method1 = typeof(object).GetMethod(nameof(object.ToString));
         var dummyOwner = new object();
         var sut = new InstanceMethod(method1, dummyOwner);
 
-        var method2 = typeof(object).GetMethods(BindingFlags.Public | BindingFlags.Instance).Skip(1).First();
+        var method2 = typeof(object).GetMethod(nameof(object.GetHashCode));
         object other = new InstanceMethod(method2, dummyOwner);
         // Act
         var result = sut.Equals(other);
@@ -206,11 +206,11 @@ public class InstanceMethodTest
     public void SutDoesNotEqualOtherSutWithDifferentMethod()
     {
         // Arrange
-        var method1 = typeof(object).GetMethods(BindingFlags.Public | BindingFlags.Instance).First();
+        var method1 = typeof(object).GetMethod(nameof(object.ToString));
         var dummyOwner = new object();
         var sut = new InstanceMethod(method1, dummyOwner);
 
-        var method2 = typeof(object).GetMethods(BindingFlags.Public | BindingFlags.Instance).Skip(1).First();
+        var method2 = typeof(object).GetMethod(nameof(object.GetHashCode));
         object other = new InstanceMethod(method2, dummyOwner);
         // Act
         var result = sut.Equals(other);
