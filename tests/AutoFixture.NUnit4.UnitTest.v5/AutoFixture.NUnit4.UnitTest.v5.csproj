@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net48;$(BaseTargetFrameworks)</TargetFrameworks>
+    <AssemblyTitle>AutoFixture.NUnit4.UnitTest.v5</AssemblyTitle>
+    <AssemblyName>AutoFixture.NUnit4.UnitTest.v5</AssemblyName>
+    <RootNamespace>AutoFixture.NUnit4.UnitTest.v5</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- With NUnit 5, cancelling a test run only works with NUnit3TestAdapter 6.4.0 or later. -->
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NUnit" Version="[5.0.0]" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\AutoFixture.NUnit4.UnitTest\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Remove="..\AutoFixture.NUnit4.UnitTest\obj\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AutoFixture\AutoFixture.csproj" />
+    <ProjectReference Include="..\..\src\AutoFixture.NUnit4\AutoFixture.NUnit4.csproj" />
+    <ProjectReference Include="..\TestTypeFoundation\TestTypeFoundation.csproj" />
+  </ItemGroup>
+</Project>
