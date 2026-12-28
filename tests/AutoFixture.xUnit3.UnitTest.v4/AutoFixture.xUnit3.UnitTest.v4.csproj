@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net48;$(BaseTargetFrameworks)</TargetFrameworks>
+    <AssemblyTitle>AutoFixture.xUnit.net3.UnitTest.v4</AssemblyTitle>
+    <AssemblyName>AutoFixture.Xunit3.UnitTest.v4</AssemblyName>
+    <RootNamespace>AutoFixture.Xunit3.UnitTest.v4</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      xunit.v3 4.x integrates Microsoft.Testing.Platform v2, which rejects the VSTest based 'dotnet test'
+      on .NET 10 SDK and later. The 'mtp-off' flavor is the same framework without that integration.
+    -->
+    <PackageReference Include="xunit.v3.mtp-off" Version="[4.0.4]" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\AutoFixture.xUnit3.UnitTest\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Remove="..\AutoFixture.xUnit3.UnitTest\obj\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AutoFixture\AutoFixture.csproj" />
+    <ProjectReference Include="..\..\src\AutoFixture.xUnit3\AutoFixture.xUnit3.csproj" />
+    <ProjectReference Include="..\TestTypeFoundation\TestTypeFoundation.csproj" />
+  </ItemGroup>
+</Project>
